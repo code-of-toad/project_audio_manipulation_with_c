@@ -1,0 +1,57 @@
+ADDECHO
+
+NAME
+    addecho - Takes sound from a wav file and adds an echo
+
+SYNOPSIS
+    addecho [-d[NUM]] [-v[NUM]] FILE FILE
+
+DESCRIPTION
+    Addecho adds an echo to the audio that is contained within the first wav file
+    given as an argument. The original audio with an echo is then written onto the
+    second wav file that is given as an argument. The file containing the original
+    sound is not modified. The echo is added to the original audio after a delay.
+
+    The delay is measured in samples. Delay can be given as an argument to option -d.
+    If no argument is provided, then there is a default delay of 8000 samples before
+    an echo is added to the sound. The volume of the echo will be scaled before it is
+    added to the original audio. The amount the volume is scaled by can be given as
+    an argument with the option -v. If no argument is provided a default volume scale
+    of 4 is used.
+
+    -d NUM,
+        An echo is added into the original sound after NUM samples.
+        Default delay is 8000 samples.
+	-v NUM,
+        Scales the volume of the echo relative to the original sound by NUM.
+        The volume of the echo is 1/NUM of the original sound volume.
+        By default the volume of the echo is scaled by 4.
+
+RETURN VALUES
+       0    Successful program execution.
+
+       1    Usage, syntax or configuration file error.
+	
+EXAMPLES
+
+    $./addecho -v 0.5 -d 12000 sound.wav echo.wav
+
+        echo.wav now contains the sound from sound.wav. The echo is added after
+        a delay of 12000 samples. The volume of the echo is scaled to be twice
+        as loud as the original sound.	
+
+
+    $./addecho sound.wav echo.wav
+
+        echo.wav now contains the sound from sound.wav. The echo is added after
+        a delay of 8000 samples. The volume of the echo is scaled to be one
+        fourth as loud as the original sound.			
+
+WARNINGS
+    addecho requires access to the file system. The first file given as an argument
+    cannot be empty and must exist. The file whose address is given as the final
+    argument is rewritten if it already exits. If it does not exist a new file with
+    the same name is created at the address.
+
+BUGS
+	Currently None
